@@ -70,7 +70,7 @@ Useful for forensic analysis
 
 🧩 Installation
 1️⃣ Clone the repo
-git clone https://github.com/Manish-mul/FIM-Monitor.git
+git clone https://github.com/Manish-Mul/file_integrity_monitor_dashboard.git
 cd FIM-Monitor
 
 2️⃣ Install required packages
