@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Integrity Monitor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>File Integrity Monitor Dashboard</h1>
+        <table id="events-table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Event Type</th>
+                    <th>File Path</th>
+                    <th>Old Hash</th>
+                    <th>New Hash</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Events dynamically loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // fetch the latest events
+        function fetchEvents() {
+            $.getJSON('/api/events', function(data) {
+                const eventsTable = $('#events-table tbody');
+                eventsTable.empty();  
+
+                // Loop and adding events to the table
+                data.forEach(function(event) {
+                    const row = `<tr>
+                        <td>${event.time}</td>
+                        <td>${event.type}</td>
+                        <td>${event.path}</td>
+                        <td>${event.old_hash || 'N/A'}</td>
+                        <td>${event.new_hash || 'N/A'}</td>
+                    </tr>`;
+                    eventsTable.append(row);
+                });
+            });
+        }
+
+        // Fetch in 3 seconds
+        setInterval(fetchEvents, 3000);
+
+        // Initial fetch
+        fetchEvents();
+    </script>
+</body>
+</html>
